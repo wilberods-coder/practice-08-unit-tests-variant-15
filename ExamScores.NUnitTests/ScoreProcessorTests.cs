@@ -1,3 +1,45 @@
+// ПР8, вариант 15. Тесты для экзаменационных ведомостей в NUnit
+//
+// шпора по функциям
+// SetUp() - создаёт свежие массивы перед каждым тестом
+// ValidateEntry_AcceptsScoreInRange - проверяет 0, обычный балл и 100
+// ValidateEntry_RejectsMissingName - проверяет null, пустую строку и пробелы
+// ValidateEntry_RejectsScoreOutsideRange - проверяет баллы -1 и 101
+// IsPassed_UsesInclusiveThreshold - проверяет 59, 60 и 61 балл
+// IsPassed_RejectsMissingName - проверяет ошибку при пустом имени
+// IsPassed_RejectsInvalidScore - проверяет ошибку при балле больше 100
+// SummarizePassed_CountsPassingScoresAndRepeats - проверяет число сдавших и сумму с повторами
+// SummarizePassed_ReturnsZerosForEmptyArray - ждёт два нуля для пустого массива
+// SummarizePassed_ReturnsZerosWhenNobodyPassed - ждёт два нуля, когда никто не сдал
+// SummarizePassed_IncludesSingleScoreAtThreshold - учитывает одну запись с 60 баллами
+// SummarizePassed_RejectsNullArray - проверяет ошибку при массиве null
+// SummarizePassed_RejectsMissingName - проверяет пустое имя даже у несдавшего
+// SummarizePassed_RejectsInvalidScore - проверяет ошибку при отрицательном балле
+// MergeSorted_KeepsDuplicatesAndFirstArrayWinsTies - проверяет повторы, порядок при равенстве и сохранность входов
+// MergeSorted_ReturnsCopyWithOneEmptyInput - проверяет копию, когда один вход пуст
+// MergeSorted_ReturnsNewEmptyArrayWhenBothInputsAreEmpty - ждёт новый пустой массив
+// MergeSorted_RejectsUnsortedInput - проверяет сбитый порядок в каждом входе
+// MergeSorted_RejectsNullInput - проверяет null по очереди в обоих входах
+// MergeSorted_RejectsMissingName - проверяет пустое имя в первой ведомости
+// MergeSorted_RejectsInvalidScore - проверяет неверный балл во второй ведомости
+// FindFirstCommonScore_ReturnsSmallestSharedScore - ждёт меньший из двух общих баллов
+// FindFirstCommonScore_ReturnsZeroWhenBothSinglesHaveZero - ждёт общий балл 0
+// FindFirstCommonScore_ReturnsNullForDisjointScores - ждёт null без общих баллов
+// FindFirstCommonScore_ReturnsNullWithOneEmptyInput - проверяет пустоту по очереди в обоих входах
+// FindFirstCommonScore_ReturnsNullWhenBothInputsAreEmpty - ждёт null при двух пустых входах
+// FindFirstCommonScore_ChecksOrderEvenWithAnEarlyMatch - проверяет порядок даже после общего балла
+// FindFirstCommonScore_RejectsNullInput - проверяет null по очереди в обоих входах
+// FindFirstCommonScore_RejectsMissingName - проверяет пустое имя в первой ведомости
+// FindFirstCommonScore_RejectsInvalidScore - проверяет неверный балл во второй ведомости
+//
+// как читать тесты
+// [TestFixture] - отмечает класс с тестами
+// [Test] - один тест, [TestCase] - запуск с указанными входными данными
+// Assert.DoesNotThrow проверяет, что метод отработал без ошибки
+// Assert.That с Is.EqualTo сравнивает значения, с Is.Not.SameAs проверяет разные объекты
+// Assert.Throws проверяет точный тип исключения
+// ToArray делает копию массива, чтобы потом сравнить её с исходником
+
 namespace ExamScores.NUnitTests;
 
 [TestFixture]
@@ -9,6 +51,7 @@ public class ScoreProcessorTests
     [SetUp]
     public void SetUp()
     {
+        // в обеих ведомостях есть 60 и 90, а в первой два раза по 60
         _first = [new("Анна", 10), new("Иван", 60), new("Олег", 60), new("Вера", 90)];
         _second = [new("Лена", 20), new("Дима", 60), new("Маша", 90), new("Пётр", 100)];
     }
@@ -102,8 +145,10 @@ public class ScoreProcessorTests
     [Test]
     public void MergeSorted_KeepsDuplicatesAndFirstArrayWinsTies()
     {
+        // сохраняю копии, чтобы поймать изменения во входных массивах
         ScoreEntry[] firstBefore = _first.ToArray();
         ScoreEntry[] secondBefore = _second.ToArray();
+        // при равном балле записи из первой ведомости идут раньше
         ScoreEntry[] expected =
         [
             new("Анна", 10), new("Лена", 20),
@@ -151,6 +196,7 @@ public class ScoreProcessorTests
     [TestCase(false)]
     public void MergeSorted_RejectsUnsortedInput(bool firstIsUnsorted)
     {
+        // один вход специально пуст, второй всё равно надо проверить
         ScoreEntry[] unsorted = [_first[1], _first[0]];
         ScoreEntry[] empty = [];
         ScoreEntry[] first = firstIsUnsorted ? unsorted : empty;

@@ -1,9 +1,26 @@
+// ПР8, вариант 15. Слияние экзаменационных ведомостей
+//
+// шпора по функциям
+// ScoreEntry - запись с именем студента (Student) и целым баллом (Score)
+// ValidateEntry - проверяет имя и балл от 0 до 100, при ошибке кидает исключение
+// IsPassed - проверяет запись и возвращает true, если балл 60 или больше
+// SummarizePassed - возвращает число сдавших и сумму их баллов
+// MergeSorted - сливает две ведомости в новый массив, при равенстве берёт запись из первой
+// FindFirstCommonScore - ищет самый маленький общий балл, без совпадений отдаёт null
+// ValidateSorted - проверяет записи и порядок баллов, одинаковые баллы допустимы
+// void - метод ничего не возвращает, bool - true или false, int? - число или null
+// IsNullOrWhiteSpace - проверяет, пустое ли имя или состоит ли оно из пробелов
+// ThrowIfNull - кидает ArgumentNullException, если передали null
+// nameof - берёт имя параметра для текста исключения
+// Array.Copy - копирует часть одного массива в другой
+
 namespace ExamScores;
 
 public readonly record struct ScoreEntry(string Student, int Score);
 
 public static class ScoreProcessor
 {
+    // порог один и тот же для проверки зачёта и сводки
     private const int PassingScore = 60;
 
     public static void ValidateEntry(ScoreEntry entry)
@@ -13,6 +30,7 @@ public static class ScoreProcessor
             throw new ArgumentException("Укажи имя студента.", nameof(entry));
         }
 
+        // 0 и 100 тоже допустимы
         if (entry.Score < 0 || entry.Score > 100)
         {
             throw new ArgumentOutOfRangeException(nameof(entry), entry.Score, "Балл должен быть от 0 до 100.");
@@ -22,6 +40,7 @@ public static class ScoreProcessor
     public static bool IsPassed(ScoreEntry entry)
     {
         ValidateEntry(entry);
+        // ровно 60 баллов уже достаточно
         return entry.Score >= PassingScore;
     }
 
@@ -30,10 +49,12 @@ public static class ScoreProcessor
         ArgumentNullException.ThrowIfNull(entries);
 
         int count = 0;
+        // беру long, чтобы большая сумма поместилась
         long totalScore = 0;
 
         foreach (ScoreEntry entry in entries)
         {
+            // IsPassed заодно проверяет запись
             if (IsPassed(entry))
             {
                 count++;
@@ -49,9 +70,11 @@ public static class ScoreProcessor
         ValidateSorted(first, nameof(first));
         ValidateSorted(second, nameof(second));
 
+        // выделяю новый массив сразу под все записи
         ScoreEntry[] merged = new ScoreEntry[first.Length + second.Length];
         int i = 0;
         int j = 0;
+        // i и j читают входы, position показывает, куда пишу
         int position = 0;
 
         while (i < first.Length && j < second.Length)
@@ -76,6 +99,7 @@ public static class ScoreProcessor
 
     public static int? FindFirstCommonScore(ScoreEntry[] first, ScoreEntry[] second)
     {
+        // проверяю оба входа целиком до поиска первого совпадения
         ValidateSorted(first, nameof(first));
         ValidateSorted(second, nameof(second));
 
@@ -87,6 +111,7 @@ public static class ScoreProcessor
             int firstScore = first[i].Score;
             int secondScore = second[j].Score;
 
+            // из-за сортировки это самый маленький общий балл
             if (firstScore == secondScore)
             {
                 return firstScore;
@@ -103,6 +128,7 @@ public static class ScoreProcessor
             }
         }
 
+        // общий балл 0 вернулся бы выше, null означает, что совпадений нет
         return null;
     }
 
@@ -114,6 +140,7 @@ public static class ScoreProcessor
         {
             ValidateEntry(entries[i]);
 
+            // только падение балла нарушает порядок
             if (i > 0 && entries[i - 1].Score > entries[i].Score)
             {
                 throw new ArgumentException("Баллы должны идти по неубыванию.", parameterName);

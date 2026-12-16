@@ -11,8 +11,8 @@ Expected: [ScoreEntry { Student = Анна, Score = 10 }, ScoreEntry { Student =
 Actual:   [ScoreEntry { Student = Анна, Score = 10 }, ScoreEntry { Student = Лена, Score = 20 }, ScoreEntry { Student = Дима, Score = 60 }, ScoreEntry { Student = Иван, Score = 60 }, ScoreEntry { Student = Олег, Score = 60 }, ···]
                                                                                                  ↑ (pos 2)
   Stack Trace:
-     at ExamScores.XunitTests.ScoreProcessorTests.MergeSorted_KeepsDuplicatesAndFirstArrayWinsTies() in ExamScores.XunitTests/ScoreProcessorTests.cs:line 118
+     at ExamScores.XunitTests.ScoreProcessorTests.MergeSorted_KeepsDuplicatesAndFirstArrayWinsTies() in ExamScores.XunitTests/ScoreProcessorTests.cs:line 163
    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
 
-Failed!  - Failed:     1, Passed:    41, Skipped:     0, Total:    42, Duration: 29 ms - ExamScores.XunitTests.dll (net10.0)
+Failed!  - Failed:     1, Passed:    41, Skipped:     0, Total:    42, Duration: 30 ms - ExamScores.XunitTests.dll (net10.0)
