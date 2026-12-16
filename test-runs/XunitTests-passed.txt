@@ -1,0 +1,6 @@
+  ExamScores -> ExamScores/bin/Debug/net10.0/ExamScores.dll
+  ExamScores.XunitTests -> ExamScores.XunitTests/bin/Debug/net10.0/ExamScores.XunitTests.dll
+Test run for ExamScores.XunitTests/bin/Debug/net10.0/ExamScores.XunitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    42, Skipped:     0, Total:    42, Duration: 27 ms - ExamScores.XunitTests.dll (net10.0)
